@@ -21,6 +21,15 @@
 .sb-bk__steps li:not(.is-done)::before { content: counter(sb-passo) "\00a0\00a0"; content: counter(sb-passo) "\00a0\00a0" / ""; font-variant-numeric: tabular-nums; }
 .sb-bk__steps li.is-done { color: var(--ink); }
 .sb-bk__steps li.is-current { color: var(--ink); font-weight: 600; box-shadow: 0 11px 0 -9px var(--vite); }
+/* Telefono: i cinque passi diventano una barra. Il passo in corso ha il nome e si allarga, gli altri solo il numero
+   (o la spunta se fatti); sopra, una linea per passo. I nomi restano per i lettori di schermo (testo a dimensione 0). */
+@media (max-width: 519px) {
+  .sb-bk__steps ol { display: flex; flex-wrap: nowrap; gap: 6px; padding-bottom: 0; border-bottom: 0; margin-bottom: 26px; }
+  .sb-bk__steps li { flex: 0 0 30px; min-width: 0; padding-top: 10px; font-size: 0; white-space: nowrap; box-shadow: inset 0 2px 0 var(--rule); transition: flex-basis .45s var(--ease), box-shadow .45s var(--ease); }
+  .sb-bk__steps li::before { font-size: .8rem; }
+  .sb-bk__steps li.is-done { box-shadow: inset 0 2px 0 var(--ink); }
+  .sb-bk__steps li.is-current { flex: 1 1 auto; font-size: .82rem; box-shadow: inset 0 2px 0 var(--vite); }
+}
 
 /* Titoli dei passi: Marcellus come gli altri titoli, una misura sotto l'h2 delle sezioni. */
 .sb-bk__h { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.08; margin-bottom: 14px; }

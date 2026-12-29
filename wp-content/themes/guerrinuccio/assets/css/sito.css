@@ -111,21 +111,50 @@ h4 { font-size: 1.35rem; line-height: 1.15; }
   border-bottom: 1px solid var(--rule);
 }
 @media (max-width: 600px) { .admin-bar .site-header { top: 0; } .admin-bar { --admin-h: 0px; } }
-.header-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.brand { display: inline-flex; line-height: 1; text-decoration: none; flex: none; }
-.brand img { display: block; height: 40px; width: auto; }
+.header-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; line-height: 1; text-decoration: none; flex: 0 1 auto; min-width: 0; }
+/* Sul telefono il logo resta leggibile ma lascia sempre posto a lingua e Menu (a 320 px: 160 px di logo). */
+.brand img { display: block; height: 34px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
+@media (min-width: 400px) { .brand img { height: 38px; } }
 @media (min-width: 768px) { .brand img { height: 48px; } }
+/* Testata che si fa da parte mentre si scende e torna appena si risale (solo telefono e tablet, vedi sito.js). */
+@media (max-width: 1079px) {
+  .site-header { transition: transform .38s var(--ease), box-shadow .38s var(--ease); will-change: transform; }
+  .site-header.is-hidden { transform: translateY(calc(-100% - var(--admin-h) - 1px)); }
+  .site-header.is-scrolled { box-shadow: 0 1px 0 var(--rule), 0 8px 24px -18px rgba(30, 26, 22, .45); }
+}
 .nav-main { display: none; }
 .nav-main ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 26px; }
 .nav-main a { text-decoration: none; font-size: .9rem; font-weight: 500; padding: 6px 0; border-bottom: 1px solid transparent; }
 .nav-main a:hover, .nav-main a[aria-current="page"], .nav-main a.is-section { border-bottom-color: currentColor; }
-.header-tools { display: flex; align-items: center; gap: 14px; }
+.header-tools { display: flex; align-items: center; gap: 10px; flex: none; }
+@media (min-width: 400px) { .header-tools { gap: 14px; } }
+/* Sotto i 400 px la lingua sta nel menu e nel piede: in testata restano solo logo e Menu. */
+@media (max-width: 399px) { .header-tools .lang-head { display: none; } }
 .lang { display: flex; gap: 2px; font-size: .8rem; font-weight: 600; letter-spacing: .04em; }
 .lang a { padding: 10px 5px; text-decoration: none; opacity: .62; }
 .lang a:hover { opacity: 1; }
 .lang [aria-current="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
 .header-tools .btn { display: none; min-height: 42px; padding: 0 18px; }
-.menu-toggle { background: none; border: 1px solid currentColor; border-radius: 2px; min-height: 40px; padding: 8px 12px; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.menu-toggle {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: none; border: 1px solid currentColor; border-radius: 2px; min-height: 44px; padding: 0 14px 0 12px;
+  font-size: .85rem; font-weight: 600; letter-spacing: .02em; cursor: pointer; color: inherit;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.menu-toggle:active { background: var(--ink); color: var(--paper); }
+.menu-icon { position: relative; width: 18px; height: 10px; flex: none; }
+.menu-icon i { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; border-radius: 1px; transition: transform .45s var(--ease), top .45s var(--ease); }
+.menu-icon i:first-child { top: 0; }
+.menu-icon i:last-child { top: 8.5px; }
+.menu-icon.is-x i { top: 4.25px; }
+.menu-icon.is-x i:first-child { transform: rotate(45deg); }
+.menu-icon.is-x i:last-child { transform: rotate(-45deg); }
+/* Nel menu aperto la X si forma dopo la tendina: si vede che è lo stesso pulsante che cambia. */
+.menu-panel:not(.is-open) .menu-icon.is-x i { top: 0; transform: none; }
+.menu-panel:not(.is-open) .menu-icon.is-x i:last-child { top: 8.5px; }
+.menu-panel.is-open .menu-icon.is-x i { transition-delay: .12s; }
 @media (min-width: 1080px) {
   .nav-main { display: block; }
   .header-tools .menu-toggle { display: none; }
@@ -133,24 +162,40 @@ h4 { font-size: 1.35rem; line-height: 1.15; }
 }
 
 /* Menu su smartphone */
+/* Si apre come una tendina dall'alto (clip-path, niente salti di impaginazione); la barra in cima ha logo e
+   pulsante negli stessi punti della testata, così il «Menu» diventa «Chiudi» senza spostarsi. Le voci salgono una
+   dopo l'altra (--i lo scrive sito.js). In chiusura tutto più rapido. */
 .menu-panel {
   position: fixed; inset: 0; z-index: 60; background: var(--paper); color: var(--ink);
-  display: flex; flex-direction: column; padding: 12px var(--gutter) calc(24px + env(safe-area-inset-bottom));
-  overflow-y: auto;
-  transform: translateY(-100%); visibility: hidden;
-  transition: transform .35s var(--ease), visibility 0s linear .35s;
+  display: flex; flex-direction: column; padding: 0 var(--gutter) calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  clip-path: inset(0 0 100% 0); visibility: hidden;
+  transition: clip-path .32s cubic-bezier(.6, 0, .8, .4), visibility 0s linear .32s;
 }
-.menu-panel.is-open { transform: none; visibility: visible; transition: transform .35s var(--ease); }
-.menu-panel .menu-top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
-.menu-panel nav ul { list-style: none; margin: 24px 0 0; padding: 0; }
-.menu-panel nav li { border-top: 1px solid var(--rule); }
-.menu-panel nav li:last-child { border-bottom: 1px solid var(--rule); }
-.menu-panel nav a { display: block; padding: 13px 0; font-family: var(--f-display); font-size: 1.8rem; line-height: 1.15; text-decoration: none; }
-.menu-panel nav a[aria-current="page"] { color: var(--vite); }
+.menu-panel.is-open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .62s cubic-bezier(.7, 0, .2, 1); }
+.menu-panel .menu-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: var(--header-h); flex: none; border-bottom: 1px solid var(--rule); margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); }
+.menu-panel nav ul { list-style: none; margin: clamp(14px, 4vh, 32px) 0 0; padding: 0; }
+.menu-panel nav li { border-bottom: 1px solid var(--rule); overflow: hidden; }
+.menu-panel nav:not(.lang) a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding: clamp(11px, 2.2vh, 16px) 0; font-family: var(--f-display); font-size: clamp(1.7rem, 1.3rem + 2.4vw, 2.3rem); line-height: 1.1; text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu-panel nav:not(.lang) a::after { content: "\2192"; font-family: var(--f-text); font-size: 1rem; color: var(--ink-soft); transform: translateX(-6px); opacity: 0; transition: transform .25s var(--ease), opacity .25s var(--ease); }
+.menu-panel nav:not(.lang) a:active::after, .menu-panel nav:not(.lang) a:hover::after, .menu-panel nav:not(.lang) a[aria-current="page"]::after { transform: none; opacity: 1; }
+.menu-panel nav:not(.lang) a[aria-current="page"], .menu-panel nav:not(.lang) a.is-section { color: var(--vite); }
 .menu-panel .lang-menu { margin: 18px 0 0; gap: 18px; font-size: .95rem; letter-spacing: 0; }
-.menu-panel .lang-menu a { padding: 8px 0; }
+.menu-panel .lang-menu a { padding: 10px 0; }
 .menu-panel .menu-foot { margin-top: auto; padding-top: 24px; display: grid; gap: 10px; }
 .menu-panel .menu-foot .btn { width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-panel nav li > a, .menu-panel .lang-menu, .menu-panel .menu-foot { opacity: 0; transform: translateY(24px); transition: opacity .2s ease, transform .2s ease; }
+  .menu-panel.is-open nav li > a, .menu-panel.is-open .lang-menu, .menu-panel.is-open .menu-foot {
+    opacity: 1; transform: none;
+    transition: opacity .5s var(--ease) calc(.2s + var(--i, 0) * .05s), transform .7s var(--ease) calc(.2s + var(--i, 0) * .05s);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .menu-panel, .menu-panel.is-open { clip-path: none; } }
 
 /* ---------- Contenuto ---------- */
 .site-main { padding-top: var(--header-h); }
@@ -448,14 +493,16 @@ h4 { font-size: 1.35rem; line-height: 1.15; }
 /* ---------- Barra fissa su smartphone ---------- */
 .sticky-book {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-  display: grid; grid-template-columns: 1fr auto; gap: 10px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px;
   padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
   background: var(--paper); border-top: 1px solid var(--rule); color: var(--ink);
   transform: translateY(110%); visibility: hidden;
   transition: transform .3s var(--ease), visibility 0s linear .3s;
 }
 .sticky-book.is-visible { transform: none; visibility: visible; transition: transform .3s var(--ease); }
-.sticky-book .btn { min-height: 46px; }
+.menu-aperto .sticky-book { visibility: hidden; }
+.sticky-book .btn { min-height: 46px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 359px) { .sticky-book .btn { padding: 0 14px; font-size: .9rem; } }
 @media (min-width: 1080px) { .sticky-book { display: none; } }
 @media (max-width: 1079px) {
   body.has-sticky .footer-main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
@@ -464,13 +511,42 @@ h4 { font-size: 1.35rem; line-height: 1.15; }
 }
 
 /* ---------- Comparsa di titoli e foto (solo con JavaScript e senza «riduci movimento») ---------- */
-.gu-reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+/* Testi: salgono piano; elementi vicini entrano uno dopo l'altro (--d lo scrive sito.js).
+   Foto: si scoprono dal basso come un sipario e si assestano. Solo movimento verticale: niente esce di lato. */
+.gu-reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease) var(--d, 0s), transform 1s var(--ease) var(--d, 0s); }
 .gu-reveal.is-in { opacity: 1; transform: none; }
+.gu-reveal-img { overflow: hidden; clip-path: inset(14% 0 0 0); transition: clip-path 1.15s cubic-bezier(.65, 0, .15, 1) var(--d, 0s); }
+.gu-reveal-img img { transform: scale(1.12); transform-origin: 50% 100%; transition: transform 1.6s var(--ease) var(--d, 0s); }
+.gu-reveal-img.is-in { clip-path: inset(0 0 0 0); }
+.gu-reveal-img.is-in img { transform: none; }
+@media (max-width: 767px) {
+  /* Sul telefono si scorre veloce: comparse più brevi, partenza un po' prima. */
+  .gu-reveal { transition-duration: .65s, .8s; }
+  .gu-reveal-img { transition-duration: .95s; }
+  .gu-reveal-img img { transition-duration: 1.3s; }
+}
+
+/* Tocco sul telefono: un riscontro discreto al posto del lampo grigio del browser. */
+a, button, summary, label { -webkit-tap-highlight-color: transparent; }
+@media (hover: none) {
+  .btn, .wp-block-button__link, .sticky-book .btn { transition: transform .16s var(--ease), background-color .18s var(--ease), color .18s var(--ease); }
+  .btn:active, .wp-block-button__link:active { transform: scale(.975); }
+  .freccia a:active, .link-arrow:active, .camera-row h3 a:active { color: var(--vite); }
+}
+
+/* Campi data su iPhone: Safari dà loro una larghezza propria e li fa uscire dalla colonna; qui tornano a 100%. */
+input[type="date"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+input[type="date"]::-webkit-datetime-edit { padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   .gu-reveal { opacity: 1; transform: none; }
+  .gu-reveal-img, .gu-reveal-img.is-in { clip-path: none; }
+  .gu-reveal-img img { transform: none; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
 }
 
 /* ---------- Editor ---------- */
 .editor-styles-wrapper .site-main, .editor-styles-wrapper { padding-top: 0; }
 .editor-styles-wrapper .gu-reveal { opacity: 1; transform: none; }
+.editor-styles-wrapper .gu-reveal-img { clip-path: none; }
+.editor-styles-wrapper .gu-reveal-img img { transform: none; }

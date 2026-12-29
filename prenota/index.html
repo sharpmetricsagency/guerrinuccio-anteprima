@@ -238,7 +238,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 /*# sourceURL=https://sharpmetricsagency.github.io/guerrinuccio-anteprima/wp-content/plugins/sharp-booking/blocks/form/style.css */
 </style>
-<link rel='stylesheet' id='guerrinuccio-css' href='https://sharpmetricsagency.github.io/guerrinuccio-anteprima/wp-content/themes/guerrinuccio/assets/css/sito.css?ver=1798301898' media='all' />
+<link rel='stylesheet' id='guerrinuccio-css' href='https://sharpmetricsagency.github.io/guerrinuccio-anteprima/wp-content/themes/guerrinuccio/assets/css/sito.css?ver=1798577428' media='all' />
 <style id="guerrinuccio-prenotazione-inline-css">
 /* Guerrinuccio — modulo di prenotazione (blocco sharp-booking/form) nello stile del sito.
    Si carica solo dove c'è il blocco (wp_enqueue_block_style in functions.php). Il plugin non ha uno stile
@@ -263,6 +263,15 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 .sb-bk__steps li:not(.is-done)::before { content: counter(sb-passo) "\00a0\00a0"; content: counter(sb-passo) "\00a0\00a0" / ""; font-variant-numeric: tabular-nums; }
 .sb-bk__steps li.is-done { color: var(--ink); }
 .sb-bk__steps li.is-current { color: var(--ink); font-weight: 600; box-shadow: 0 11px 0 -9px var(--vite); }
+/* Telefono: i cinque passi diventano una barra. Il passo in corso ha il nome e si allarga, gli altri solo il numero
+   (o la spunta se fatti); sopra, una linea per passo. I nomi restano per i lettori di schermo (testo a dimensione 0). */
+@media (max-width: 519px) {
+  .sb-bk__steps ol { display: flex; flex-wrap: nowrap; gap: 6px; padding-bottom: 0; border-bottom: 0; margin-bottom: 26px; }
+  .sb-bk__steps li { flex: 0 0 30px; min-width: 0; padding-top: 10px; font-size: 0; white-space: nowrap; box-shadow: inset 0 2px 0 var(--rule); transition: flex-basis .45s var(--ease), box-shadow .45s var(--ease); }
+  .sb-bk__steps li::before { font-size: .8rem; }
+  .sb-bk__steps li.is-done { box-shadow: inset 0 2px 0 var(--ink); }
+  .sb-bk__steps li.is-current { flex: 1 1 auto; font-size: .82rem; box-shadow: inset 0 2px 0 var(--vite); }
+}
 
 /* Titoli dei passi: Marcellus come gli altri titoli, una misura sotto l'h2 delle sezioni. */
 .sb-bk__h { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.08; margin-bottom: 14px; }
@@ -374,13 +383,13 @@ body.has-sticky .footer-main { padding-bottom: calc(28px + env(safe-area-inset-b
 <nav class="nav-main" aria-label="Principale"><ul><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/la-tenuta/">La tenuta</a></li><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/camere/">Camere</a></li><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/ristorante/">Ristorante</a></li><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/eventi-e-cerimonie/">Eventi</a></li><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/esperienze-e-territorio/">Territorio</a></li><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/contatti/">Contatti</a></li></ul></nav>
 <div class="header-tools">
 <nav class="lang lang-head" aria-label="Lingua"><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/prenota/" lang="it" aria-current="true" aria-label="Italiano">IT</a><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/en/book/" hreflang="en" lang="en" aria-label="English">EN</a></nav><a class="btn btn-prenota" href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/prenota/">Prenota</a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="gu-menu">Menu</button>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="gu-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span class="menu-label">Menu</span></button>
 </div>
 </div>
 <div class="menu-panel" id="gu-menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
 <div class="menu-top">
 <a class="brand" href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/"><img src="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/wp-content/themes/guerrinuccio/assets/logo/logo-guerrinuccio.webp" alt="Ristorante Guerrinuccio, home" width="240" height="48" decoding="async"></a>
-<button class="menu-toggle menu-close" type="button">Chiudi</button>
+<button class="menu-toggle menu-close" type="button"><span class="menu-icon is-x" aria-hidden="true"><i></i><i></i></span><span class="menu-label">Chiudi</span></button>
 </div>
 <nav aria-label="Menu principale"><ul><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/la-tenuta/">La tenuta</a></li><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/camere/">Camere</a></li><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/ristorante/">Ristorante</a></li><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/eventi-e-cerimonie/">Eventi</a></li><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/esperienze-e-territorio/">Territorio</a></li><li><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/contatti/">Contatti</a></li></ul></nav>
 <nav class="lang lang-menu" aria-label="Lingua"><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/prenota/" lang="it" aria-current="true">Italiano</a><a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/en/book/" hreflang="en" lang="en">English</a></nav><div class="menu-foot">
@@ -512,6 +521,6 @@ var guSito = {"rest":"https://sharpmetricsagency.github.io/guerrinuccio-anteprim
 //# sourceURL=gu-sito-js-extra
 </script>
 <script data-wp-strategy="defer" defer id="gu-sito-js" src="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/wp-content/plugins/guerrinuccio-sito/assets/gu-sito.js?ver=1798307964"></script>
-<script data-wp-strategy="defer" defer id="guerrinuccio-js" src="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/wp-content/themes/guerrinuccio/assets/js/sito.js?ver=1798301857"></script>
+<script data-wp-strategy="defer" defer id="guerrinuccio-js" src="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/wp-content/themes/guerrinuccio/assets/js/sito.js?ver=1798577229"></script>
 </body>
 </html>
