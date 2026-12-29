@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pagamento · Guerrinuccio</title>
+<style>
+@font-face { font-family: "Marcellus"; src: url("https://sharpmetricsagency.github.io/guerrinuccio-anteprima/wp-content/themes/guerrinuccio/assets/fonts/marcellus-latin-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("https://sharpmetricsagency.github.io/guerrinuccio-anteprima/wp-content/themes/guerrinuccio/assets/fonts/figtree-latin-wght.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { --paper: #f4efe7; --paper-2: #ebe3d6; --ink: #1e1a16; --ink-soft: #574e45; --rule: #d5cab9; --vite: #9a1a3b; --vite-dark: #7c1430; --field: #fbf8f3; --field-line: #8a7d6c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 1rem/1.55 "Figtree", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+header { border-bottom: 1px solid var(--rule); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+header img { height: 34px; width: auto; display: block; }
+.lock { font-size: .85rem; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+main .wrap { display: grid; gap: 28px; padding-top: clamp(28px, 5vw, 56px); padding-bottom: 64px; }
+@media (min-width: 860px) { main .wrap { grid-template-columns: 1fr 1.1fr; gap: 56px; } }
+h1 { font: 400 clamp(2rem, 1.5rem + 2vw, 2.8rem)/1.05 "Marcellus", Georgia, serif; margin: 0 0 6px; }
+.lead { color: var(--ink-soft); margin: 0 0 24px; }
+.riepilogo { background: var(--paper-2); padding: 24px; }
+.riepilogo dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin: 0; }
+.riepilogo dt { color: var(--ink-soft); }
+.riepilogo dd { margin: 0; font-weight: 500; text-align: right; }
+.riepilogo .ora { border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 4px; font-size: 1.15rem; }
+.riepilogo .ora dd { font-weight: 700; }
+.codice { font-size: .85rem; color: var(--ink-soft); margin: 14px 0 0; }
+form { display: grid; gap: 14px; align-content: start; }
+label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; }
+input { font: inherit; font-weight: 400; padding: 12px 14px; background: var(--field); border: 1px solid var(--field-line); border-radius: 0; color: var(--ink); width: 100%; }
+.due { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+button { font: 600 1rem/1 "Figtree", Arial, sans-serif; letter-spacing: .01em; border: 0; background: var(--vite); color: #fff; padding: 17px 22px; cursor: pointer; margin-top: 8px; }
+button:hover { background: var(--vite-dark); }
+button[disabled] { opacity: .7; cursor: progress; }
+.annulla { color: var(--ink); font-size: .95rem; justify-self: start; }
+.nota { font-size: .82rem; color: var(--ink-soft); background: var(--paper-2); padding: 10px 12px; margin: 0; border-left: 3px solid var(--vite); }
+.errore { padding: 24px; background: var(--paper-2); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/"><img src="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/wp-content/themes/guerrinuccio/assets/logo/logo-guerrinuccio.webp" alt="Ristorante Guerrinuccio" width="170" height="34"></a>
+  <span class="lock" data-t="sicuro">
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>
+    <span>Pagamento sicuro</span>
+  </span>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<script>
+(function () {
+  var Q = new URLSearchParams(location.search), EN = Q.get('lang') === 'en';
+  if (EN) document.documentElement.lang = 'en-GB';
+  var T = EN ? {
+    title: 'Payment', lead: 'Complete the payment to confirm your room.', room: 'Room', dates: 'Dates', nights: 'Nights',
+    total: 'Stay total', deposit: 'Deposit due now (30%)', full: 'Due now (full stay)', rest: 'Balance at the property', code: 'Booking',
+    card: 'Card number', exp: 'Expiry', cvc: 'CVC', name: 'Name on card', pay: 'Pay', cancel: 'Cancel and go back to the site',
+    note: 'Preview: the payment is simulated and no card is charged. On the live site this step takes place on Stripe.',
+    paying: 'Processing…', missing: 'This payment is no longer available. Go back to the site and start again.', back: 'Back to the site', safe: 'Secure payment'
+  } : {
+    title: 'Pagamento', lead: 'Completa il pagamento per confermare la camera.', room: 'Camera', dates: 'Date', nights: 'Notti',
+    total: 'Totale del soggiorno', deposit: 'Caparra da pagare ora (30%)', full: 'Da pagare ora (intero soggiorno)', rest: 'Saldo in struttura', code: 'Prenotazione',
+    card: 'Numero della carta', exp: 'Scadenza', cvc: 'CVC', name: 'Intestatario', pay: 'Paga', cancel: 'Annulla e torna al sito',
+    note: 'Anteprima: il pagamento è simulato e nessuna carta viene addebitata. Sul sito vero questo passaggio avviene su Stripe.',
+    paying: 'Pagamento in corso…', missing: 'Questo pagamento non è più disponibile. Torna al sito e ricomincia.', back: 'Torna al sito', safe: 'Pagamento sicuro'
+  };
+  document.querySelector('.lock span').textContent = T.safe;
+  document.title = T.title + ' · Guerrinuccio';
+  var app = document.getElementById('app'), b = null;
+  try { b = JSON.parse(sessionStorage.getItem('gu_anteprima_b_' + Q.get('code')) || 'null'); } catch (e) {}
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  if (!b || b.t !== Q.get('t')) {
+    app.innerHTML = '<div class="errore"><h1>' + T.title + '</h1><p>' + T.missing + '</p><p><a class="annulla" href="https://sharpmetricsagency.github.io/guerrinuccio-anteprima/' + (EN ? 'en/book/' : 'prenota/') + '">' + T.back + '</a></p></div>';
+    return;
+  }
+  var loc = EN ? 'en-GB' : 'it-IT';
+  var eur = function (c) { return new Intl.NumberFormat(loc, { style: 'currency', currency: 'EUR' }).format(c / 100); };
+  var day = function (s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' }); };
+  var nights = Math.round((new Date(b.check_out) - new Date(b.check_in)) / 864e5);
+  var rooms = EN ? { quadrupla: 'Quadruple room', matrimoniale: 'Double room', suite: 'Suite' } : { quadrupla: 'Camera quadrupla', matrimoniale: 'Camera matrimoniale', suite: 'Suite' };
+  var back = function (what) {
+    var u = new URL(b.ret, location.href);
+    u.searchParams.set('sb_pay', what); u.searchParams.set('sb_code', b.code); u.searchParams.set('sb_t', b.t);
+    if (what === 'return') u.searchParams.set('session_id', 'cs_anteprima_' + b.t.slice(0, 8));
+    return u.href;
+  };
+  app.innerHTML =
+    '<section><h1>' + T.title + '</h1><p class="lead">' + T.lead + '</p><div class="riepilogo"><dl>' +
+    '<dt>' + T.room + '</dt><dd>' + esc(rooms[b.type] || b.room) + '</dd>' +
+    '<dt>' + T.dates + '</dt><dd>' + day(b.check_in) + ' – ' + day(b.check_out) + '</dd>' +
+    '<dt>' + T.nights + '</dt><dd>' + nights + '</dd>' +
+    '<dt>' + T.total + '</dt><dd>' + eur(b.total) + '</dd>' +
+    (b.kind === 'deposit' ? '<dt>' + T.rest + '</dt><dd>' + eur(b.total - b.amount) + '</dd>' : '') +
+    '</dl><dl class="ora"><dt>' + (b.kind === 'full' ? T.full : T.deposit) + '</dt><dd>' + eur(b.amount) + '</dd></dl>' +
+    '<p class="codice">' + T.code + ' ' + esc(b.code) + '</p></div></section>' +
+    '<form id="paga" novalidate><p class="nota">' + T.note + '</p>' +
+    '<label>' + T.card + '<input inputmode="numeric" autocomplete="off" value="4242 4242 4242 4242" readonly></label>' +
+    '<div class="due"><label>' + T.exp + '<input autocomplete="off" value="12 / 30" readonly></label><label>' + T.cvc + '<input autocomplete="off" value="123" readonly></label></div>' +
+    '<label>' + T.name + '<input autocomplete="off" value="Mario Rossi" readonly></label>' +
+    '<button type="submit">' + T.pay + ' ' + eur(b.amount) + '</button>' +
+    '<a class="annulla" href="' + esc(back('cancel')) + '">' + T.cancel + '</a></form>';
+  document.getElementById('paga').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = this.querySelector('button'); btn.disabled = true; btn.textContent = T.paying;
+    b.paid = true;
+    try { sessionStorage.setItem('gu_anteprima_b_' + b.code, JSON.stringify(b)); } catch (x) {}
+    setTimeout(function () { location.assign(back('return')); }, 1400);
+  });
+})();
+</script>
+</body>
+</html>

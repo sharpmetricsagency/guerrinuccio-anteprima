@@ -1,0 +1,97 @@
+/* Guerrinuccio — modulo di prenotazione (blocco sharp-booking/form) nello stile del sito.
+   Si carica solo dove c'è il blocco (wp_enqueue_block_style in functions.php). Il plugin non ha uno stile
+   grafico proprio: qui si danno campi, bottoni e accento del tema. Bordeaux = prenotare (come nel resto del sito). */
+
+.sb-bk {
+  --sharp-booking-accent: var(--vite);
+  --sharp-booking-accent-text: #fff;
+  --sharp-booking-radius: 2px;
+  --sharp-booking-error: var(--error);
+  --sb-line: var(--rule);
+  --sb-soft: var(--paper-2);
+  --sb-gap: 20px;
+  max-width: 1080px;
+}
+
+/* Passi: numerati come nella bozza, su un filetto; quello in corso sottolineato in bordeaux. */
+.sb-bk__steps ol { gap: 4px 16px; margin-bottom: 28px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); counter-reset: sb-passo; font-size: .8rem; }
+@media (min-width: 600px) { .sb-bk__steps ol { gap: 4px 28px; font-size: .85rem; } }
+.sb-bk__steps li { counter-increment: sb-passo; color: var(--ink-soft); opacity: 1; padding-bottom: 0; border-bottom: 0; }
+/* Il numero è solo visivo: il passo lo dice già il testo nascosto «Passo n di N» (testo alternativo vuoto dopo la «/»). */
+.sb-bk__steps li:not(.is-done)::before { content: counter(sb-passo) "\00a0\00a0"; content: counter(sb-passo) "\00a0\00a0" / ""; font-variant-numeric: tabular-nums; }
+.sb-bk__steps li.is-done { color: var(--ink); }
+.sb-bk__steps li.is-current { color: var(--ink); font-weight: 600; box-shadow: 0 11px 0 -9px var(--vite); }
+
+/* Titoli dei passi: Marcellus come gli altri titoli, una misura sotto l'h2 delle sezioni. */
+.sb-bk__h { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.08; margin-bottom: 14px; }
+.sb-bk__sub, .sb-bk__help { color: var(--ink-soft); opacity: 1; }
+.sb-bk__help { font-size: .82rem; }
+
+/* Campi come quelli dei moduli del sito. */
+.sb-bk__field > label, .sb-bk__fs > legend { font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+.sb-bk__check label { font-size: .92rem; line-height: 1.45; color: var(--ink); }
+.sb-bk__input {
+  min-height: 50px; padding: 12px 14px; font-size: 1rem; color: var(--ink);
+  background-color: var(--field); border-color: var(--field-line, #8a7d6c);
+}
+.sb-bk select.sb-bk__input {
+  appearance: none; padding-right: 38px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.sb-bk__input:hover { border-color: var(--ink-soft); }
+.sb-bk__input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.sb-bk__input[aria-invalid="true"] { border-width: 1px; box-shadow: 0 0 0 1px var(--error); }
+.sb-bk__err { font-weight: 500; font-size: .85rem; }
+.sb-bk__check input { accent-color: var(--ink); }
+
+/* Bottoni del percorso: sono tutti «prenota», quindi bordeaux. Gli altri comandi restano link. */
+.sb-bk .wp-element-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 50px; padding: 0 24px; border: 1px solid transparent; border-radius: 2px;
+  font-family: var(--f-text); font-size: .95rem; font-weight: 600; letter-spacing: .01em; line-height: 1.2;
+  background: var(--vite); color: #fff; text-decoration: none; cursor: pointer;
+  transition: background-color .18s var(--ease);
+}
+.sb-bk .wp-element-button:hover { background: var(--vite-dark); color: #fff; }
+.sb-bk .wp-element-button[disabled] { opacity: .6; }
+.sb-bk__link { font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sb-bk__input:focus-visible, .sb-bk__day:focus-visible, .sb-bk__nav:focus-visible, .sb-bk__link:focus-visible, .sb-bk__btn:focus-visible, .sb-bk__check input:focus-visible { outline-color: var(--ink); }
+
+/* Avvisi. */
+.sb-bk__notice { background: var(--paper-2); border-left-color: var(--ink); border-radius: 0; }
+.sb-bk__notice.is-error { border-left-color: var(--error); }
+
+/* Calendario su carta chiara, come i campi. */
+.sb-bk__cal { background: var(--field); border-color: var(--rule); }
+.sb-bk__caltitle, .sb-bk__month caption { font-family: var(--f-display); font-weight: 400; font-size: 1.15rem; }
+.sb-bk__nav { border-color: var(--rule); background: var(--paper); }
+.sb-bk__day.is-range { background: color-mix(in srgb, var(--vite) 9%, transparent); }
+
+/* Camere. */
+.sb-bk__card { background: var(--field); border-color: var(--rule); padding: 22px; }
+.sb-bk__card.is-pref { border-color: var(--ink); border-width: 1px; box-shadow: 0 0 0 1px var(--ink); }
+.sb-bk__name { font-size: clamp(1.45rem, 1.2rem + .8vw, 1.9rem); line-height: 1.12; }
+.sb-bk__pref { color: var(--vite); opacity: 1; font-weight: 600; letter-spacing: .04em; }
+.sb-bk__last { color: var(--vite); }
+.sb-bk__total { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.45rem, 1.2rem + .8vw, 1.9rem); line-height: 1.1; font-variant-numeric: lining-nums; }
+.sb-bk__cardprice { gap: 2px; }
+.sb-bk__empty { background: var(--paper-2); border-radius: 0; }
+
+/* Riepilogo a lato: come il riquadro «Prenotare qui» della bozza. */
+.sb-bk__summary { background: var(--paper-2); border: 0; border-top: 1px solid var(--ink); border-radius: 0; padding: 22px; }
+.sb-bk__sumtitle { font-family: var(--f-display); font-weight: 400; font-size: 1.35rem; }
+.sb-bk__summary dt { color: var(--ink-soft); opacity: 1; }
+
+/* La barra fissa «Prenota / Chiama» del telefono porterebbe a questa stessa pagina e coprirebbe i bottoni del modulo. */
+.sticky-book { display: none; }
+body.has-sticky .footer-main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+
+/* Sotto la testata fissa quando il modulo scorre in cima a ogni passo. */
+.prenota-modulo .sb-bk { scroll-margin-top: calc(var(--header-h) + var(--admin-h) + 16px); }
+
+/* Mentre il JavaScript disegna il modulo, il suo spazio resta tenuto: le sezioni sotto non saltano (CLS).
+   Solo con gli script accesi; appena compaiono i passi (o un avviso d'errore) conta l'altezza vera. */
+@media (scripting: enabled) {
+  .prenota-modulo .sb-bk:not(:has(.sb-bk__steps, .sb-bk__notice)) { min-height: 100vh; min-height: 100svh; }
+}
